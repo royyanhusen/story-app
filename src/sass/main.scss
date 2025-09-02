@@ -1,0 +1,9 @@
+// Semua @use harus di atas
+@use "bootstrap/scss/bootstrap" as *;
+@use "abstracts" as *;
+@use "partials" as *;
+@use "components" as *;
+
+// CSS murni
+@import "bootstrap-icons/font/bootstrap-icons.css";
+

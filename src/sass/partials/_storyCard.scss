@@ -1,0 +1,83 @@
+@use "../abstracts" as *;
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+/* story-wrapper tetap seperti sebelumnya */
+.story-wrapper {
+  max-width: 1200px;
+  margin: 3.5rem auto 0.5rem;
+  padding: 2rem;
+  background-color: $white;
+  border-radius: $radius-lg;
+  border: 1px solid $gray-light;
+  @include box-shadow(0, 4px, 12px, rgba(0, 0, 0, 0.1));
+
+  .story-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .story-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+
+    @include respond-to(sm) {
+      grid-template-columns: repeat(1, 1fr);
+    }
+    @include respond-to(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @include respond-to(lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @include respond-to(xl) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .story-card {
+    & .story-content {
+      padding: 1rem;
+
+      & .story-title {
+        margin: 0 0 0.5rem;
+        font-size: 1.25rem;
+        font-weight: bold;
+      }
+
+      & .story-description {
+        font-size: 0.9rem;
+        color: $text-dark-secondary;
+        margin-bottom: 0.5rem;
+        line-height: 1.4;
+      }
+
+      & .story-date {
+        font-size: 0.8rem;
+        color: $text-gray;
+      }
+
+      /* Tombol di kanan bawah */
+      & .mt-2 {
+        margin-top: 0.5rem; // jarak dari deskripsi
+        display: flex;
+        justify-content: flex-end; // tombol ke kanan
+      }
+
+      & .btn {
+        margin-top: 0; // reset margin default
+      }
+    }
+  }
+}

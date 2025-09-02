@@ -1,0 +1,196 @@
+@use "../abstracts" as *;
+@use "sass:color";
+
+.main-header-top {
+  background: $primary-color;
+  color: $text-light;
+  position: fixed;
+  inset-inline: 0;
+  inset-block-start: 0;
+  z-index: 9999;
+
+  .header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+    gap: 10px;
+  }
+
+  .logo-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+
+  .brand-wrapper {
+    display: flex;
+    flex-direction: column;
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #fff;
+      margin: 0;
+    }
+
+    .tagline {
+      font-size: 0.85rem;
+      color: color.adjust($text-light, $lightness: 20%) !important;
+
+      margin: 0;
+    }
+  }
+
+  // Mobile hamburger & collapse
+  .navbar-toggler {
+    border: none;
+    background: transparent;
+
+    .navbar-toggler-icon {
+      display: inline-block;
+      width: 30px;
+      height: 22px;
+      background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255, 255, 255, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+    }
+  }
+
+  .collapse.navbar-collapse {
+    background: $primary-color;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0;
+    margin-top: 0.5rem;
+
+    ul.navbar-nav {
+      text-align: center;
+
+      .nav-item {
+        .nav-link {
+          color: #fff !important;
+          padding: 0.5rem 1rem;
+
+          &:hover,
+          &.active {
+            color: color.adjust($text-light, $lightness: 30%) !important;
+          }
+        }
+      }
+    }
+  }
+
+  // Desktop navbar
+  .navbar-desktop {
+    display: none;
+
+    ul.navbar-nav {
+      display: flex;
+      gap: 1rem;
+
+      .nav-link {
+        color: #fff !important;
+        &:hover,
+        &.active {
+          color: color.adjust($text-light, $lightness: 30%) !important;
+        }
+      }
+    }
+  }
+
+  // Button global
+  a.btn,
+  button.btn {
+    background-color: $primary-color !important;
+    color: #fff !important;
+    border: 2px solid $primary-color !important;
+    border-radius: 6px;
+    padding: 8px 24px;
+    font-weight: 500;
+    transition: all 0.15s linear;
+
+    &:hover {
+      background-color: color.adjust(
+        $primary-color,
+        $lightness: -10%
+      ) !important;
+    }
+
+    @media (max-width: 576px) {
+      padding: 6px 16px;
+      font-size: 0.85rem;
+    }
+  }
+
+  a.btn.dark-btn,
+  button.btn.dark-btn {
+    background-color: #2d3e50 !important;
+    border-color: #1c2833 !important;
+
+    &:hover {
+      background-color: transparent !important;
+      color: #2d3e50 !important;
+    }
+
+    @media (max-width: 576px) {
+      padding: 6px 14px;
+      font-size: 0.85rem;
+    }
+  }
+
+  a.btn.primary-btn,
+  button.btn.primary-btn {
+    background-color: $primary-color !important;
+    border-color: $primary-color !important;
+    color: $text-light !important;
+
+    &:hover {
+      background-color: transparent !important;
+      color: $primary-color !important;
+    }
+
+    @media (max-width: 576px) {
+      padding: 6px 16px;
+      font-size: 0.85rem;
+    }
+  }
+
+  // Responsive behavior
+  @media (min-width: 992px) {
+    .navbar-desktop {
+      display: flex !important;
+      align-items: center;
+      gap: 2rem;
+
+      ul.navbar-nav {
+        display: flex; // horizontal
+        flex-direction: row; // pastikan row
+        gap: 1rem; // spasi antar menu
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        .nav-item {
+          .nav-link {
+            color: #fff !important;
+            &:hover,
+            &.active {
+              color: color.adjust($text-light, $lightness: 30%) !important;
+            }
+          }
+        }
+      }
+    }
+
+    // Sembunyikan versi mobile collapse
+    .collapse.navbar-collapse {
+      display: none !important;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}

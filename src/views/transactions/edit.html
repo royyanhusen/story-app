@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    <%= htmlWebpackPlugin.options.title %> | StoryApp
+  </title>
+</head>
+
+<body>
+  <header>
+    <header-app brand-name="StoryApp" tagline="Buat & bagikan cerita terbaikmu"></header-app>
+  </header>
+
+  <main>
+    <div class="story-wrapper">
+      <header class="story-header d-flex justify-content-between align-items-center">
+        <h1>Edit Story</h1>
+        <button-link to="/" content="Back" icon="bi bi-arrow-left me-1" classes="btn dark-btn">
+        </button-link>
+      </header>
+
+      <form id="editStoryForm" class="row g-3" novalidate>
+        <!-- Description -->
+        <div class="col-12">
+          <label for="editStoryDescription" class="form-label">Description</label>
+          <textarea id="editStoryDescription" class="form-control" rows="3" required></textarea>
+          <div class="invalid-feedback">Wajib diisi</div>
+        </div>
+
+        <!-- Photo -->
+        <div class="col-12">
+          <label for="editStoryPhoto" class="form-label">Photo</label>
+          <input type="file" id="editStoryPhoto" class="form-control" accept="image/*" required />
+          <div class="invalid-feedback">Wajib diisi</div>
+
+          <!-- Preview photo lama / baru -->
+          <div id="photoPreview" class="mt-2 d-none">
+            <img id="photoPreviewImg" src="" alt="Photo Preview" style="max-width: 200px; display: block;" />
+          </div>
+        </div>
+
+        <div class="col-12 text-end">
+          <button-link type="submit" content="Save" icon="bi bi-check-lg me-1" classes="btn primary-btn">
+          </button-link>
+        </div>
+      </form>
+
+    </div>
+  </main>
+
+
+  <footer>
+    <footer-app></footer-app>
+  </footer>
+</body>
+
+</html>

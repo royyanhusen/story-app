@@ -1,0 +1,33 @@
+@use "sass:color";
+
+// Warna utama
+$primary-color: #4a90e2;
+$primary-dark: #003366;
+$secondary-color: #50e3c2;
+$primary-border: color.adjust($primary-color, $lightness: -15%);
+
+// Warna teks
+$text-light: #ffffff;
+$text-dark: #333333;
+$text-dark-secondary: #555;
+$text-gray: #888;
+
+// Warna background
+$light-bg: #f8f9fa;
+$gray-light: #ddd;
+
+// Spacing & Radius
+$spacing-unit: 1rem;
+$radius-lg: 16px;
+$radius-md: 12px;
+
+// Font
+$font-main: "Segoe UI", Arial, sans-serif;
+
+$white: #ffffff;
+
+// Warna utama untuk navbar
+$navbar-bg: #0d6efd;
+$navbar-text: #fff;
+$navbar-hover: #e2e6ea;
+$danger-color: #dc3545;
